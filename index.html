@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1a73e8">
+<title>ABC Bank - Collections (Desktop)</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{--primary:#1a73e8;--primary-dark:#0b3c86;--bg-light:#f4f6f9;--text-main:#222;--text-muted:#666;--border:#e0e0e0;--success:#28a745;--danger:#dc3545;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg-light);color:var(--text-main);font-size:14px}
+button{cursor:pointer;touch-action:manipulation}
+header{background:var(--primary);color:#fff;padding:14px 16px;position:-webkit-sticky;position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.3px}
+.nav-btn{background:rgba(255,255,255,.2);color:#fff;border:0;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-left:6px}
+.view{display:none;padding:16px}.view.active{display:block}
+.m-card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid var(--border)}
+.center{text-align:center}.muted{color:var(--text-muted);font-size:12px}.ttl{color:var(--primary-dark);font-size:18px}
+.h{display:block;font-weight:700;font-size:13px;margin-bottom:8px}.semi{font-size:13px;font-weight:600}
+.big{font-size:20px;font-weight:700;color:var(--success);margin:4px 0}
+.tint{background:#e8f4fc;border-color:#b8daff}.ent{font-size:16px;font-weight:700;color:var(--primary-dark)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.cat-item{display:flex;flex-direction:column;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;font:inherit}
+.cat-item:active{background:#e8f4fc}
+.cat-icon{width:44px;height:44px;border-radius:50%;background:#e8f4fc;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.cat-icon svg{width:22px;height:22px;fill:var(--primary)}
+.cat-label{font-size:11px;font-weight:600;color:#333;line-height:1.2}
+.search-box{position:relative;margin-top:10px}
+.search-box input{width:100%;padding:12px 40px 12px 14px;border:1px solid #ccc;border-radius:8px;font-size:16px;outline:0}
+.search-icon{position:absolute;right:12px;top:12px;color:#888;font-size:16px}
+.suggest-list{background:#fff;border:1px solid var(--border);border-radius:8px;margin-top:4px;max-height:200px;overflow-y:auto;display:none}
+.suggest-item{display:flex;justify-content:space-between;width:100%;padding:12px;border:0;border-bottom:1px solid #eee;background:none;font-size:13px;text-align:left}
+.suggest-item small{color:var(--primary)}.suggest-none{padding:12px;color:#777;font-size:13px}
+.m-field{margin-bottom:14px}
+.m-field label{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:6px;text-transform:uppercase}
+.req{color:var(--danger)}
+.m-field input,.m-field select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:#fff;-webkit-appearance:none;appearance:none;color:var(--text-main)}
+.m-field select{background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:36px}
+.m-field input:disabled{background:#e9ecef;color:#6c757d}
+.m-field input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--danger)}
+.mt{margin-top:6px}.two{display:flex;gap:10px}.two .m-field{flex:1}
+.tc{display:flex;align-items:center;gap:8px}.tc input{width:20px;height:20px}.tc label{font-size:12px}
+.hint{color:#777;font-style:italic;text-align:center;padding:10px}
+.err{color:var(--danger);font-size:13px;font-weight:600;margin-top:8px}.err:empty{display:none}
+.ok{color:var(--success);font-weight:700;font-size:12px}
+.bar{display:flex;gap:10px}
+.btn-m{flex:1;padding:13px 0;border-radius:8px;font-size:14px;font-weight:700;border:0;text-align:center}
+.wide{width:100%;flex:none}
+.btn-m-primary{background:var(--primary);color:#fff}.btn-m-secondary{background:#f0f7ff;color:var(--primary);border:1px solid var(--primary)}
+.btn-m-danger{background:var(--danger);color:#fff}.btn-m-success{background:var(--success);color:#fff}
+.btn-m:disabled{opacity:.5;pointer-events:none}
+.bottom-sheet{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:200;display:none;justify-content:flex-end;flex-direction:column}
+.sheet-content{background:#fff;padding:20px 16px;overflow-y:auto;overscroll-behavior:contain}
+.sheet-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-title{font-weight:700;font-size:16px;color:var(--primary-dark)}.x{border:0;background:none;font-size:18px;font-weight:700;padding:4px 8px}
+.sheet-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f0f0f0;padding:14px 0;font-weight:600;font-size:14px}
+.captcha-box{display:inline-block;background:#eee;padding:8px 16px;font-family:monospace;font-size:18px;font-weight:700;letter-spacing:3px;border-radius:6px;-webkit-user-select:none;user-select:none}
+.receipt-card{border:2px solid var(--success);border-radius:10px;padding:16px;background:#fff}
+.rc-head{text-align:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px}
+.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px}
+.receipt-row .lbl{color:var(--text-muted)}.receipt-row .val{font-weight:700;text-align:right;word-break:break-word}
+.receipt-row.last{border:0;padding-top:10px}.receipt-row .amt{color:var(--success);font-size:16px}
+@media print{header,.bar{display:none!important}body{background:#fff}}
+
+/* DESKTOP: centred layout, inline actions, modal dialog, hover + keyboard focus */
+body{font-size:15px}
+header{padding:14px max(24px,calc((100% - 880px)/2))}
+.nav-btn{font-size:13px;padding:8px 18px;transition:background .15s}.nav-btn:hover{background:rgba(255,255,255,.35)}
+.wrap{max-width:880px;margin:0 auto}.view{padding:28px 24px}
+.cat-item{padding:20px 10px;transition:box-shadow .15s,border-color .15s}
+.cat-item:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(26,115,232,.2)}
+.cat-icon{width:56px;height:56px}.cat-icon svg{width:28px;height:28px}.cat-label{font-size:13px}
+.suggest-item:hover,.sheet-item:hover{background:#f0f7ff;color:var(--primary)}
+.fields{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.bar{justify-content:flex-end;margin-top:4px}.btn-m{flex:0 0 auto;min-width:150px;padding:12px 28px;transition:filter .15s}.btn-m:hover{filter:brightness(.93)}
+.wide{width:auto}
+.bottom-sheet{justify-content:center;align-items:center}
+.sheet-content{width:460px;max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.receipt-card{max-width:520px;margin:0 auto}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(26,115,232,.45);outline-offset:2px}
+.m-field input:focus,.m-field select:focus,.search-box input:focus{border-color:var(--primary)}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-title">ABC BANK</div>
+  <nav><button type="button" class="nav-btn" data-go="home">Home</button><button type="button" class="nav-btn" data-go="enquiry">Enquiry</button></nav>
+</header>
+<main class="wrap">
+<section id="view-home" class="view active">
+  <div class="m-card center"><h2 class="ttl">B2C Collections</h2><p class="muted">Select corporate entity to pay</p></div>
+  <div class="m-card"><div class="h">CATEGORIES</div>
+    <div class="cat-grid">
+      <button type="button" class="cat-item" data-cat="Utilities"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z"/></svg></span><span class="cat-label">Utilities</span></button>
+      <button type="button" class="cat-item" data-cat="Telecom"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 7.48 2 13c0 2.38.83 4.57 2.21 6.3L3 22l2.9-1.11C7.53 21.6 9.68 22 12 22c5.52 0 10-4.48 10-9S17.52 3 12 3z"/></svg></span><span class="cat-label">Telecom</span></button>
+      <button type="button" class="cat-item" data-cat="Financial Services"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9z"/></svg></span><span class="cat-label">Financial</span></button>
+      <button type="button" class="cat-item" data-cat="Travel & Hospitality"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="cat-label">Travel</span></button>
+      <button type="button" class="cat-item" data-cat="Educational Institutions"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span><span class="cat-label">Education</span></button>
+      <button type="button" class="cat-item" data-cat="Housing & Property"><span class="cat-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span class="cat-label">Housing</span></button>
+    </div>
+  </div>
+  <div class="m-card"><label class="h" for="search">SEARCH ENTITY</label>
+    <div class="search-box"><input type="text" id="search" placeholder="Type entity name..." autocomplete="off"><span class="search-icon" aria-hidden="true">&#128269;</span></div>
+    <div id="suggest" class="suggest-list"></div>
+  </div>
+</section>
+
+<section id="view-form" class="view">
+  <div class="m-card tint"><div class="muted" id="lbl-cat">Category</div><div class="ent" id="lbl-ent">Corporate Name</div></div>
+  <form id="pform" novalidate>
+    <div class="m-card fields" id="fields"></div>
+    <div class="m-card tc"><input type="checkbox" id="tc" required><label for="tc">I agree to the <a href="#form" id="tc-link">Terms &amp; Conditions</a></label></div>
+    <div class="bar" id="bar-init"><button type="button" class="btn-m btn-m-secondary" data-go="home">Back</button><button type="button" class="btn-m btn-m-primary" id="btn-proceed">Proceed</button></div>
+    <div class="bar" id="bar-review" style="display:none"><button type="button" class="btn-m btn-m-danger" id="btn-edit">Edit</button><button type="button" class="btn-m btn-m-success" id="btn-confirm">Confirm</button></div>
+  </form>
+</section>
+
+<section id="view-payment" class="view">
+  <div class="m-card center"><div class="muted">URN: <strong id="pay-urn">--</strong></div><div class="big" id="pay-amt">&#8377; 0.00</div><div class="semi" id="pay-ent">Entity Name</div></div>
+  <div class="m-card">
+    <div class="m-field"><label for="mode">SELECT PAYMENT MODE <span class="req">*</span></label>
+      <select id="mode"><option value="" selected disabled>-- Select Mode --</option><option value="upi">UPI / Virtual Payment</option><option value="netbanking">Net Banking</option><option value="card">Credit / Debit Card</option></select></div>
+    <div id="panel"><div class="hint">Please select a payment mode above to continue.</div></div>
+    <div id="pay-err" class="err" role="alert"></div>
+  </div>
+  <div class="bar"><button type="button" class="btn-m btn-m-secondary" data-go="form">Back</button><button type="button" class="btn-m btn-m-primary" id="btn-pay" disabled>Pay Now</button></div>
+</section>
+
+<section id="view-receipt" class="view">
+  <div id="receipt-print"><div class="receipt-card">
+    <div class="rc-head"><h3 class="ttl">ABC BANK</h3><span class="ok">PAYMENT SUCCESSFUL</span></div>
+    <div id="rc-rows"></div>
+  </div></div>
+  <div class="bar"><button type="button" class="btn-m btn-m-secondary" data-go="home">Home</button><button type="button" class="btn-m btn-m-primary" id="btn-pdf">Download PDF</button></div>
+</section>
+
+<section id="view-enquiry" class="view">
+  <div class="m-card"><div class="h">TRANSACTION ENQUIRY</div>
+    <form id="enq-form" novalidate><div class="m-field"><label for="enq-urn">URN REFERENCE</label><input type="text" id="enq-urn" placeholder="e.g. B2C12345" autocomplete="off" autocapitalize="characters"></div>
+    <button type="submit" class="btn-m btn-m-primary wide">Search</button></form>
+  </div>
+  <div id="enq-res"></div>
+</section>
+</main>
+
+<div id="sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-content"><div class="sheet-header"><span class="sheet-title" id="sheet-title">Select Entity</span><button type="button" id="sheet-x" class="x" aria-label="Close">&#10005;</button></div><div id="sheet-list"></div></div>
+</div>
+
+<script>
+(function () {
+'use strict';
+var MOBILE = false;
+var DATA = {
+  'Utilities': ['City Electricity Board', 'Metro Water Supply', 'Apex Gas Services'],
+  'Telecom': ['Star Telecom Mobile', 'Velocity Broadband'],
+  'Financial Services': ['Star Health Insurance', 'Metro Micro Finance'],
+  'Travel & Hospitality': ['Express Airways', 'Grand Horizon Hotels'],
+  'Educational Institutions': ['Magnum Classes', 'National Public School'],
+  'Housing & Property': ['Green Valley Housing', 'Skyline Residency Trust']
+};
+var FIELDS = {
+  'Magnum Classes': [['name','Student Name','text'],['id','Roll Number','text'],['mobile','Mobile Number','tel'],['amount','Fee Amount (\u20B9)','number']],
+  'Default': [['name','Payer Name','text'],['id','Account/Ref Number','text'],['mobile','Mobile Number','tel'],['amount','Amount (\u20B9)','number']]
+};
+var ATTR = {
+  mobile: {inputmode:'numeric', maxlength:'10', pattern:'[6-9][0-9]{9}', title:'10-digit mobile number starting with 6-9'},
+  amount: {inputmode:'decimal', min:'1', step:'0.01'}
+};
+var MODES = {upi:'UPI', netbanking:'NET BANKING', card:'CARD'};
+var VIEWS = ['home','form','payment','receipt','enquiry'];
+var st = {cat:'', ent:'', d:null, rc:null, cap:''};
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+
+/* Transactions: memory + localStorage when the browser allows it (private mode may block it) */
+var TX = (function () {
+  var mem = [];
+  try { var s = localStorage.getItem('abc_tx'); if (s) mem = JSON.parse(s) || []; } catch (e) {}
+  return {
+    find: function (u) { for (var i = 0; i < mem.length; i++) if (mem[i].urn === u) return mem[i]; return null; },
+    add: function (t) { mem.push(t); try { localStorage.setItem('abc_tx', JSON.stringify(mem.slice(-50))); } catch (e) {} }
+  };
+})();
+
+/* Navigation (hash based, so the browser Back button / swipe-back works everywhere) */
+function show(v, fromHash) {
+  var want = v;
+  if (VIEWS.indexOf(v) < 0 || (v === 'form' && !st.ent) || (v === 'payment' && !st.d) || (v === 'receipt' && !st.rc)) v = 'home';
+  for (var i = 0; i < VIEWS.length; i++) $('view-' + VIEWS[i]).classList.toggle('active', VIEWS[i] === v);
+  closeSheet();
+  window.scrollTo(0, 0);
+  if (!fromHash || want !== v) { if (location.hash !== '#' + v) location.hash = v; }
+}
+window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-go]') : null;
+  if (t) show(t.getAttribute('data-go'));
+});
+
+/* Category sheet / modal */
+function openSheet(cat) {
+  st.cat = cat; $('sheet-title').textContent = cat;
+  var l = $('sheet-list'); l.textContent = '';
+  DATA[cat].forEach(function (ent) {
+    var b = el('button', 'sheet-item', ent); b.type = 'button';
+    b.onclick = function () { closeSheet(); pick(cat, ent); };
+    l.appendChild(b);
+  });
+  $('sheet').style.display = 'flex';
+}
+function closeSheet() { $('sheet').style.display = 'none'; }
+document.querySelectorAll('.cat-item').forEach(function (b) { b.onclick = function () { openSheet(b.getAttribute('data-cat')); }; });
+$('sheet').onclick = closeSheet;
+$('sheet').firstElementChild.onclick = function (e) { e.stopPropagation(); };
+$('sheet-x').onclick = closeSheet;
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) closeSheet(); });
+$('tc-link').onclick = function (e) { e.preventDefault(); };
+
+/* Search */
+$('search').addEventListener('input', function () {
+  var q = this.value.trim().toLowerCase(), box = $('suggest'), n = 0;
+  box.textContent = '';
+  if (!q) { box.style.display = 'none'; return; }
+  Object.keys(DATA).forEach(function (cat) {
+    DATA[cat].forEach(function (ent) {
+      if (ent.toLowerCase().indexOf(q) < 0) return;
+      n++;
+      var b = el('button', 'suggest-item'); b.type = 'button';
+      b.appendChild(el('span', '', ent)); b.appendChild(el('small', '', cat));
+      b.onclick = function () { box.style.display = 'none'; pick(cat, ent); };
+      box.appendChild(b);
+    });
+  });
+  if (!n) box.appendChild(el('div', 'suggest-none', 'No matching entity'));
+  box.style.display = 'block';
+});
+
+/* Form */
+function pick(cat, ent) {
+  st.cat = cat; st.ent = ent;
+  $('lbl-cat').textContent = cat; $('lbl-ent').textContent = ent;
+  var c = $('fields'); c.textContent = '';
+  (FIELDS[ent] || FIELDS['Default']).forEach(function (f) {
+    var d = el('div', 'm-field'), l = el('label', '', f[1] + ' '), i = el('input');
+    l.setAttribute('for', 'f_' + f[0]);
+    l.appendChild(el('span', 'req', '*'));
+    i.id = 'f_' + f[0]; i.type = f[2]; i.required = true;
+    var a = ATTR[f[0]] || {}; for (var k in a) i.setAttribute(k, a[k]);
+    d.appendChild(l); d.appendChild(i); c.appendChild(d);
+  });
+  $('tc').checked = false; $('search').value = ''; $('suggest').style.display = 'none';
+  review(false); show('form');
+}
+function review(on) {
+  var ins = document.querySelectorAll('#fields input');
+  for (var i = 0; i < ins.length; i++) ins[i].disabled = on;
+  $('tc').disabled = on;
+  $('bar-init').style.display = on ? 'none' : 'flex';
+  $('bar-review').style.display = on ? 'flex' : 'none';
+}
+$('pform').addEventListener('submit', function (e) { e.preventDefault(); });
+$('btn-proceed').onclick = function () {
+  var f = $('pform');
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  review(true);
+};
+$('btn-edit').onclick = function () { review(false); };
+$('btn-confirm').onclick = function () {
+  var v = function (k) { var e = $('f_' + k); return e ? e.value.trim() : ''; };
+  var amt = parseFloat(v('amount'));
+  if (!(amt > 0)) { review(false); return; }
+  var urn;
+  do { urn = 'B2C' + (10000 + Math.floor(Math.random() * 90000)); } while (TX.find(urn));
+  st.d = {urn: urn, cat: st.cat, ent: st.ent, name: v('name'), mobile: v('mobile'), ref: v('id'), amt: amt.toFixed(2)};
+  $('pay-urn').textContent = urn;
+  $('pay-amt').textContent = '\u20B9 ' + st.d.amt;
+  $('pay-ent').textContent = st.ent;
+  $('mode').selectedIndex = 0; setMode('');
+  show('payment');
+};
+
+/* Payment */
+function setMode(m) {
+  var p = $('panel'), b = $('btn-pay');
+  $('pay-err').textContent = '';
+  if (!m) { p.innerHTML = '<div class="hint">Please select a payment mode above to continue.</div>'; b.disabled = true; return; }
+  b.disabled = false;
+  if (m === 'upi') {
+    p.innerHTML = '<div class="m-field"><label for="upi">ENTER VPA / UPI ID <span class="req">*</span></label><input type="text" id="upi" placeholder="username@upi" value="payer@upi" autocapitalize="off" autocomplete="off"></div>';
+  } else if (m === 'netbanking') {
+    var ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+    for (var i = 0; i < 4; i++) c += ch.charAt(Math.floor(Math.random() * ch.length));
+    st.cap = c;
+    p.innerHTML = '<div class="m-field"><label for="nid">USER ID <span class="req">*</span></label><input type="text" id="nid" placeholder="Net Banking User ID" autocomplete="off"></div>' +
+      '<div class="m-field"><label for="cap">CAPTCHA CODE <span class="req">*</span></label><div class="captcha-row"><span class="captcha-box">' + c.split('').join(' ') + '</span></div>' +
+      '<input type="text" id="cap" class="mt" placeholder="Enter Captcha" autocapitalize="characters" autocomplete="off"></div>';
+  } else {
+    p.innerHTML = '<div class="m-field"><label for="card">CARD NUMBER <span class="req">*</span></label><input type="tel" id="card" data-d inputmode="numeric" placeholder="16-digit card number" maxlength="16" autocomplete="off"></div>' +
+      '<div class="two"><div class="m-field"><label for="cvv">CVV <span class="req">*</span></label><input type="password" id="cvv" data-d inputmode="numeric" maxlength="3" autocomplete="off"></div>' +
+      '<div class="m-field"><label for="otp">OTP <span class="req">*</span></label><input type="tel" id="otp" data-d inputmode="numeric" maxlength="6" autocomplete="off"></div></div>';
+  }
+}
+$('mode').addEventListener('change', function () { setMode(this.value); });
+$('panel').addEventListener('input', function (e) {
+  if (e.target.hasAttribute('data-d')) e.target.value = e.target.value.replace(/\D/g, '');
+  $('pay-err').textContent = '';
+});
+$('btn-pay').onclick = function () {
+  var m = $('mode').value, err = '';
+  if (!m || !st.d) return;
+  if (m === 'upi') { if (!/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test($('upi').value.trim())) err = 'Enter a valid UPI ID, e.g. name@bank'; }
+  else if (m === 'netbanking') {
+    if (!$('nid').value.trim()) err = 'Enter your Net Banking User ID';
+    else if ($('cap').value.replace(/\s/g, '').toUpperCase() !== st.cap) err = 'Captcha does not match';
+  } else {
+    if (!/^\d{16}$/.test($('card').value)) err = 'Enter a 16-digit card number';
+    else if (!/^\d{3}$/.test($('cvv').value)) err = 'Enter the 3-digit CVV';
+    else if (!/^\d{6}$/.test($('otp').value)) err = 'Enter the 6-digit OTP';
+  }
+  if (err) { $('pay-err').textContent = err; return; }
+  var t = {urn: st.d.urn, date: new Date().toLocaleString(), ent: st.d.ent, name: st.d.name, mobile: st.d.mobile, mode: MODES[m], amt: st.d.amt, status: 'SUCCESS'};
+  TX.add(t); st.rc = t; st.d = null;
+  rows($('rc-rows'), t);
+  show('receipt');
+};
+
+/* Receipt rows (shared by receipt and enquiry) */
+function rows(box, t) {
+  box.textContent = '';
+  var list = [['URN Reference', t.urn], ['Date & Time', t.date], ['Entity Name', t.ent], ['Payer Name', t.name], ['Payer Mobile', t.mobile], ['Payment Mode', t.mode], ['Amount Paid', '\u20B9 ' + t.amt]];
+  list.forEach(function (r, i) {
+    var last = i === list.length - 1, d = el('div', 'receipt-row' + (last ? ' last' : ''));
+    d.appendChild(el('span', 'lbl', r[0])); d.appendChild(el('span', 'val' + (last ? ' amt' : ''), r[1]));
+    box.appendChild(d);
+  });
+}
+
+/* Enquiry */
+$('enq-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var u = $('enq-urn').value.trim().toUpperCase(), res = $('enq-res'), t = u ? TX.find(u) : null;
+  res.textContent = '';
+  var card = el('div', 'm-card');
+  if (!t) { card.appendChild(el('div', 'err', u ? 'No transaction found for URN ' + u : 'Please enter a URN')); res.appendChild(card); return; }
+  card.appendChild(el('div', 'ok center', 'STATUS: ' + t.status));
+  var box = el('div'); rows(box, t); card.appendChild(box);
+  var b = el('button', 'btn-m btn-m-primary wide mt', 'View Receipt'); b.type = 'button';
+  b.onclick = function () { st.rc = t; rows($('rc-rows'), t); show('receipt'); };
+  card.appendChild(b); res.appendChild(card);
+});
+
+/* PDF: share sheet on phones, file download on desktop, print as last resort */
+$('btn-pdf').onclick = function () {
+  var t = st.rc; if (!t) return;
+  var btn = $('btn-pdf'), name = 'Receipt_' + t.urn + '.pdf';
+  if (!window.html2pdf) { window.print(); return; }
+  btn.disabled = true; btn.textContent = 'Preparing...';
+  window.scrollTo(0, 0);
+  html2pdf().set({margin: 5, filename: name, image: {type: 'jpeg', quality: 0.95}, html2canvas: {scale: 2, scrollY: 0, scrollX: 0},
+    jsPDF: {unit: 'mm', format: 'a5', orientation: 'portrait'}}).from($('receipt-print')).outputPdf('blob').then(function (blob) {
+    var file = null; try { file = new File([blob], name, {type: 'application/pdf'}); } catch (e) {}
+    if (MOBILE && file && navigator.canShare && navigator.share && navigator.canShare({files: [file]})) {
+      return navigator.share({files: [file], title: name}).catch(function () {});
+    }
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    if ('download' in a) { a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+    else { window.open(url, '_blank'); }
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }).catch(function () { window.print(); }).then(function () { btn.disabled = false; btn.textContent = 'Download PDF'; });
+};
+
+show(location.hash.slice(1) || 'home', true);
+})();
+
+</script>
+</body>
+</html>
